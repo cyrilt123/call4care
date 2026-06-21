@@ -2,7 +2,7 @@
 
 ## Video Demo
 
-TODO: Add your CS50 final project video link here.
+https://youtu.be/cqyzvHlgA6k
 
 ## Description
 
