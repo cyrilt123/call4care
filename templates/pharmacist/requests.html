@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Medication Requests | Call4Care
+{% endblock %}
+
+{% block main %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2>Medication Requests</h2>
+        <p class="text-muted mb-0">Medication-related requests submitted by nurses.</p>
+    </div>
+
+    <a href="/pharmacist/dashboard" class="btn btn-outline-secondary">Back to Dashboard</a>
+</div>
+
+{% if requests %}
+    <div class="row">
+        {% for request in requests %}
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5>{{ request.medication_name }}</h5>
+
+                        <p class="mb-1">
+                            <strong>Patient:</strong> {{ request.patient_name }}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Phone:</strong> {{ request.patient_phone or "Not provided" }}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Care service:</strong> {{ request.service_type or "Not linked to care request" }}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Care status:</strong>
+                            {% if request.care_status %}
+                                {{ request.care_status.replace("_", " ").title() }}
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Address:</strong> {{ request.address or "Not provided" }}
+                        </p>
+
+                        <p class="mb-3">
+                            <strong>Notes:</strong> {{ request.notes or "No notes provided" }}
+                        </p>
+
+                        <p class="mb-3">
+                            <strong>Status:</strong>
+                            {% if request.status == "pending" %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% elif request.status == "processing" %}
+                                <span class="badge bg-primary">Processing</span>
+                            {% elif request.status == "ready" %}
+                                <span class="badge bg-info text-dark">Ready</span>
+                            {% elif request.status == "completed" %}
+                                <span class="badge bg-success">Completed</span>
+                            {% elif request.status == "cancelled" %}
+                                <span class="badge bg-danger">Cancelled</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ request.status.title() }}</span>
+                            {% endif %}
+                        </p>
+
+                        <a href="/pharmacist/update-request/{{ request.id }}" class="btn btn-primary w-100">
+                            Update Medication Request
+                        </a>
+                    </div>
+
+                    <div class="card-footer text-muted small">
+                        Requested: {{ request.created_at }}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        There are no active medication requests.
+    </div>
+{% endif %}
+{% endblock %}

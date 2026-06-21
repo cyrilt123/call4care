@@ -1,0 +1,239 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Update Request | Call4Care
+{% endblock %}
+
+{% block main %}
+<div class="row">
+    <div class="col-lg-7 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3>Update Care Request</h3>
+
+                <p class="mb-1">
+                    <strong>Patient:</strong> {{ care_request.patient_name }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Phone:</strong> {{ care_request.patient_phone or "Not provided" }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Service:</strong> {{ care_request.service_type }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Urgency:</strong> {{ care_request.urgency.replace("_", " ").title() }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Address:</strong> {{ care_request.address }}
+                </p>
+
+                <p class="mb-3">
+                    <strong>Description:</strong> {{ care_request.description or "No description provided" }}
+                </p>
+
+                <hr>
+
+                <form action="/nurse/update-request/{{ care_request.id }}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Update status</label>
+                        <select class="form-select" name="status" required>
+                            <option value="accepted" {% if care_request.status == "accepted" %}selected{% endif %}>
+                                Accepted
+                            </option>
+                            <option value="on_the_way" {% if care_request.status == "on_the_way" %}selected{% endif %}>
+                                On the way
+                            </option>
+                            <option value="arrived" {% if care_request.status == "arrived" %}selected{% endif %}>
+                                Arrived
+                            </option>
+                            <option value="completed" {% if care_request.status == "completed" %}selected{% endif %}>
+                                Completed
+                            </option>
+                            <option value="cancelled" {% if care_request.status == "cancelled" %}selected{% endif %}>
+                                Cancelled
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Visit note / update note</label>
+                        <textarea class="form-control" name="notes" rows="4" placeholder="Add a short note about this update"></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="/nurse/my-requests" class="btn btn-outline-secondary">Back</a>
+                        <button class="btn btn-primary" type="submit">Save Update</button>
+                    </div>
+                </form>
+
+                <hr>
+
+                <h5>Request Doctor Review</h5>
+                <p class="text-muted">
+                    Ask a doctor to review this case and provide a recommendation.
+                </p>
+
+                <form action="/nurse/request-doctor-review/{{ care_request.id }}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Reason for doctor review</label>
+                        <textarea class="form-control" name="reason" rows="3" required placeholder="Explain why doctor input is needed"></textarea>
+                    </div>
+
+                    <button class="btn btn-outline-primary" type="submit">
+                        Request Doctor Review
+                    </button>
+                </form>
+
+                <hr>
+
+                <h5>Request Medication Support</h5>
+                <p class="text-muted">
+                    Ask a pharmacist to assist with medication-related support for this care request.
+                </p>
+
+                <form action="/nurse/request-medication/{{ care_request.id }}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Medication or support needed</label>
+                        <input class="form-control" name="medication_name" type="text" required placeholder="Example: Blood pressure medication support">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Medication notes</label>
+                        <textarea class="form-control" name="notes" rows="3" placeholder="Add medication details, availability concern, or patient support needed"></textarea>
+                    </div>
+
+                    <button class="btn btn-outline-success" type="submit">
+                        Request Medication Support
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <strong>Visit Notes</strong>
+            </div>
+
+            <div class="card-body">
+                {% if notes %}
+                    {% for note in notes %}
+                        <div class="border-bottom py-2">
+                            <p class="mb-1">{{ note.notes }}</p>
+                            <small class="text-muted">{{ note.created_at }}</small>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted mb-0">No notes added yet.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm mt-3">
+            <div class="card-header bg-white">
+                <strong>Doctor Reviews</strong>
+            </div>
+
+            <div class="card-body">
+                {% if doctor_reviews %}
+                    {% for review in doctor_reviews %}
+                        <div class="border-bottom py-2">
+                            <p class="mb-1">
+                                <strong>Status:</strong>
+
+                                {% if review.status == "pending" %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% elif review.status == "completed" %}
+                                    <span class="badge bg-success">Completed</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        {{ review.status.title() }}
+                                    </span>
+                                {% endif %}
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Reason:</strong> {{ review.reason }}
+                            </p>
+
+                            {% if review.recommendation %}
+                                <p class="mb-1">
+                                    <strong>Recommendation:</strong> {{ review.recommendation }}
+                                </p>
+
+                                <small class="text-muted">
+                                    Reviewed by {{ review.doctor_name }} on {{ review.reviewed_at }}
+                                </small>
+                            {% else %}
+                                <small class="text-muted">
+                                    Requested by {{ review.requested_by_name }} on {{ review.created_at }}
+                                </small>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted mb-0">No doctor review requested for this case yet.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm mt-3">
+            <div class="card-header bg-white">
+                <strong>Medication Requests</strong>
+            </div>
+
+            <div class="card-body">
+                {% if medication_requests %}
+                    {% for med in medication_requests %}
+                        <div class="border-bottom py-2">
+                            <p class="mb-1">
+                                <strong>Medication/support:</strong> {{ med.medication_name }}
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Status:</strong>
+                                {% if med.status == "pending" %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% elif med.status == "processing" %}
+                                    <span class="badge bg-primary">Processing</span>
+                                {% elif med.status == "ready" %}
+                                    <span class="badge bg-info text-dark">Ready</span>
+                                {% elif med.status == "completed" %}
+                                    <span class="badge bg-success">Completed</span>
+                                {% elif med.status == "cancelled" %}
+                                    <span class="badge bg-danger">Cancelled</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ med.status.title() }}</span>
+                                {% endif %}
+                            </p>
+
+                            {% if med.notes %}
+                                <p class="mb-1">
+                                    <strong>Notes:</strong> {{ med.notes }}
+                                </p>
+                            {% endif %}
+
+                            {% if med.pharmacist_name %}
+                                <small class="text-muted">
+                                    Managed by {{ med.pharmacist_name }} | {{ med.created_at }}
+                                </small>
+                            {% else %}
+                                <small class="text-muted">
+                                    Awaiting pharmacist | {{ med.created_at }}
+                                </small>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted mb-0">No medication request submitted for this case yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

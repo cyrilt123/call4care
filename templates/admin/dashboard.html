@@ -1,0 +1,185 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Admin Dashboard | Call4Care
+{% endblock %}
+
+{% block main %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Admin Dashboard</h2>
+        <p class="text-muted mb-0">Manage users, approvals, and platform activity.</p>
+    </div>
+
+    <div>
+        <a href="/admin/pending-providers" class="btn btn-primary">Pending Approvals</a>
+        <a href="/admin/users" class="btn btn-outline-primary">All Users</a>
+        <a href="/admin/requests" class="btn btn-outline-primary">Care Requests</a>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Total Users</h6>
+                <h2>{{ total_users }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Patients</h6>
+                <h2>{{ total_patients }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Providers</h6>
+                <h2>{{ total_providers }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm h-100 border-warning">
+            <div class="card-body">
+                <h6 class="text-muted">Pending Providers</h6>
+                <h2>{{ pending_providers }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Total Care Requests</h6>
+                <h2>{{ total_requests }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100 border-warning">
+            <div class="card-body">
+                <h6 class="text-muted">Pending Requests</h6>
+                <h2>{{ pending_requests }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100 border-success">
+            <div class="card-body">
+                <h6 class="text-muted">Completed Requests</h6>
+                <h2>{{ completed_requests }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white">
+                <strong>Recent Users</strong>
+            </div>
+
+            <div class="card-body">
+                {% if recent_users %}
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for user in recent_users %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ user.full_name }}</strong>
+                                            <br>
+                                            <small class="text-muted">{{ user.email }}</small>
+                                        </td>
+                                        <td>{{ user.role.title() }}</td>
+                                        <td>
+                                            {% if user.approved == 1 %}
+                                                <span class="badge bg-success">Active</span>
+                                            {% else %}
+                                                <span class="badge bg-warning text-dark">Pending</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No users found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white">
+                <strong>Recent Care Requests</strong>
+            </div>
+
+            <div class="card-body">
+                {% if recent_requests %}
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Service</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for request in recent_requests %}
+                                    <tr>
+                                        <td>{{ request.patient_name }}</td>
+                                        <td>{{ request.service_type }}</td>
+                                        <td>
+                                            {% if request.status == "pending" %}
+                                                <span class="badge bg-warning text-dark">Pending</span>
+                                            {% elif request.status == "accepted" %}
+                                                <span class="badge bg-primary">Accepted</span>
+                                            {% elif request.status == "completed" %}
+                                                <span class="badge bg-success">Completed</span>
+                                            {% elif request.status == "cancelled" %}
+                                                <span class="badge bg-danger">Cancelled</span>
+                                            {% else %}
+                                                <span class="badge bg-secondary">
+                                                    {{ request.status.replace("_", " ").title() }}
+                                                </span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No care requests found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

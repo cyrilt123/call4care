@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Open Requests | Call4Care
+{% endblock %}
+
+{% block main %}
+<h2>Open Care Requests</h2>
+<p class="text-muted">These requests are waiting for a nurse or nurse aide to accept them.</p>
+
+{% if requests %}
+    <div class="row">
+        {% for request in requests %}
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5>{{ request.service_type }}</h5>
+
+                        <p class="mb-1">
+                            <strong>Patient:</strong> {{ request.patient_name }}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Phone:</strong> {{ request.patient_phone or "Not provided" }}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Urgency:</strong> {{ request.urgency.replace("_", " ").title() }}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Address:</strong> {{ request.address }}
+                        </p>
+
+                        <p class="mb-3">
+                            <strong>Description:</strong> {{ request.description or "No description provided" }}
+                        </p>
+
+                        <form action="/nurse/accept/{{ request.id }}" method="post">
+                            <button class="btn btn-primary w-100" type="submit">
+                                Accept Request
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card-footer text-muted small">
+                        Submitted: {{ request.created_at }}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        There are no open care requests at the moment.
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Update Medication Request | Call4Care
+{% endblock %}
+
+{% block main %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3>Update Medication Request</h3>
+
+                <p class="mb-1">
+                    <strong>Patient:</strong> {{ medication_request.patient_name }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Phone:</strong> {{ medication_request.patient_phone or "Not provided" }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Medication / support needed:</strong> {{ medication_request.medication_name }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Care service:</strong> {{ medication_request.service_type or "Not linked to care request" }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Care status:</strong>
+                    {% if medication_request.care_status %}
+                        {{ medication_request.care_status.replace("_", " ").title() }}
+                    {% else %}
+                        Not available
+                    {% endif %}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Address:</strong> {{ medication_request.address or "Not provided" }}
+                </p>
+
+                <p class="mb-3">
+                    <strong>Current notes:</strong> {{ medication_request.notes or "No notes provided" }}
+                </p>
+
+                <hr>
+
+                <form action="/pharmacist/update-request/{{ medication_request.id }}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Update status</label>
+                        <select class="form-select" name="status" required>
+                            <option value="pending" {% if medication_request.status == "pending" %}selected{% endif %}>
+                                Pending
+                            </option>
+                            <option value="processing" {% if medication_request.status == "processing" %}selected{% endif %}>
+                                Processing
+                            </option>
+                            <option value="ready" {% if medication_request.status == "ready" %}selected{% endif %}>
+                                Ready
+                            </option>
+                            <option value="completed" {% if medication_request.status == "completed" %}selected{% endif %}>
+                                Completed
+                            </option>
+                            <option value="cancelled" {% if medication_request.status == "cancelled" %}selected{% endif %}>
+                                Cancelled
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Pharmacist notes</label>
+                        <textarea class="form-control" name="pharmacist_notes" rows="4" placeholder="Add medication availability, collection, or instruction notes"></textarea>
+                    </div>
+
+                    <div class="alert alert-warning small">
+                        This project module is for demonstration only. It should not be used for real medication dispensing or prescribing decisions.
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="/pharmacist/requests" class="btn btn-outline-secondary">Back</a>
+                        <button class="btn btn-primary" type="submit">Save Update</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

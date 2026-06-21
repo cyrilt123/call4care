@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Request Care | Call4Care
+{% endblock %}
+
+{% block main %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="mb-3">Request Home-Based Care</h3>
+
+                <form action="/patient/request-care" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Type of service</label>
+                        <select class="form-select" name="service_type" required>
+                            <option value="">Select service</option>
+                            <option value="Elderly home care">Elderly home care</option>
+                            <option value="Disability support">Disability support</option>
+                            <option value="Wound dressing">Wound dressing</option>
+                            <option value="Blood pressure check">Blood pressure check</option>
+                            <option value="Diabetes/glucose check">Diabetes/glucose check</option>
+                            <option value="Medication assistance">Medication assistance</option>
+                            <option value="Post-hospital follow-up">Post-hospital follow-up</option>
+                            <option value="General nursing assessment">General nursing assessment</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Urgency</label>
+                        <select class="form-select" name="urgency" required>
+                            <option value="">Select urgency</option>
+                            <option value="normal">Normal</option>
+                            <option value="soon">Soon</option>
+                            <option value="same_day">Same day</option>
+                        </select>
+                        <div class="form-text">
+                            Call4Care is for non-emergency care only. For emergencies, contact emergency medical services.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Address</label>
+                        <textarea class="form-control" name="address" rows="3" required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description / notes</label>
+                        <textarea class="form-control" name="description" rows="4" placeholder="Briefly describe what support is needed"></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="/patient/dashboard" class="btn btn-outline-secondary">Cancel</a>
+                        <button class="btn btn-primary" type="submit">Submit Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

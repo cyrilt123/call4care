@@ -1,0 +1,99 @@
+{% extends "layout.html" %}
+
+{% block title %}
+My Requests | Call4Care
+{% endblock %}
+
+{% block main %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2>My Care Requests</h2>
+        <p class="text-muted mb-0">Track your submitted home-care requests.</p>
+    </div>
+
+    <a href="/patient/request-care" class="btn btn-primary">New Request</a>
+</div>
+
+{% if requests %}
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Service</th>
+                        <th>Urgency</th>
+                        <th>Status</th>
+                        <th>Nurse</th>
+                        <th>Created</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for request in requests %}
+                        <tr>
+                            <td>
+                                <strong>{{ request.service_type }}</strong>
+                                <br>
+                                <small class="text-muted">
+                                    {{ request.description or "No description provided" }}
+                                </small>
+                            </td>
+
+                            <td>{{ request.urgency.replace("_", " ").title() }}</td>
+
+                            <td>
+                                {% if request.status == "pending" %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% elif request.status == "accepted" %}
+                                    <span class="badge bg-primary">Accepted</span>
+                                {% elif request.status == "on_the_way" %}
+                                    <span class="badge bg-info text-dark">On The Way</span>
+                                {% elif request.status == "arrived" %}
+                                    <span class="badge bg-dark">Arrived</span>
+                                {% elif request.status == "completed" %}
+                                    <span class="badge bg-success">Completed</span>
+                                {% elif request.status == "cancelled" %}
+                                    <span class="badge bg-danger">Cancelled</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        {{ request.status.replace("_", " ").title() }}
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if request.nurse_name %}
+                                    {{ request.nurse_name }}
+                                {% else %}
+                                    <span class="text-muted">Not yet assigned</span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ request.created_at }}</td>
+
+                            <td class="text-end">
+                                <a href="/patient/request/{{ request.id }}" class="btn btn-sm btn-outline-primary">
+                                    View Details
+                                </a>
+
+                                {% if request.status == "pending" %}
+                                    <form action="/patient/cancel-request/{{ request.id }}" method="post" class="d-inline">
+                                        <button class="btn btn-sm btn-outline-danger" type="submit">
+                                            Cancel
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        You have not submitted any care requests yet.
+    </div>
+{% endif %}
+{% endblock %}

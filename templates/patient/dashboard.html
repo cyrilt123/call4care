@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Patient Dashboard | Call4Care
+{% endblock %}
+
+{% block main %}
+<h2>Patient Dashboard</h2>
+<p class="text-muted">Request and track non-emergency home-based care.</p>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>Request Care</h5>
+                <p>Submit a home-based care request for yourself or someone you care for.</p>
+                <a href="/patient/request-care" class="btn btn-primary">Request Care</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>My Requests</h5>
+                <p>Track your submitted care requests and see assigned nurses.</p>
+                <a href="/patient/requests" class="btn btn-outline-primary">View My Requests</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Pending Providers | Call4Care
+{% endblock %}
+
+{% block main %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2>Pending Provider Approvals</h2>
+        <p class="text-muted mb-0">Approve nurses, doctors, and pharmacists before they can access the platform.</p>
+    </div>
+
+    <a href="/admin/dashboard" class="btn btn-outline-secondary">Back to Dashboard</a>
+</div>
+
+{% if providers %}
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Role</th>
+                        <th>Contact</th>
+                        <th>Registered</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for provider in providers %}
+                        <tr>
+                            <td>
+                                <strong>{{ provider.full_name }}</strong>
+                                <br>
+                                <small class="text-muted">{{ provider.email }}</small>
+                            </td>
+
+                            <td>
+                                <span class="badge bg-secondary">
+                                    {{ provider.role.title() }}
+                                </span>
+                            </td>
+
+                            <td>{{ provider.phone or "Not provided" }}</td>
+
+                            <td>{{ provider.created_at }}</td>
+
+                            <td class="text-end">
+                                <form action="/admin/approve-user/{{ provider.id }}" method="post" class="d-inline">
+                                    <button class="btn btn-sm btn-success" type="submit">
+                                        Approve
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        There are no pending providers awaiting approval.
+    </div>
+{% endif %}
+{% endblock %}

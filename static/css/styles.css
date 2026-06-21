@@ -1,0 +1,83 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.navbar-brand {
+    letter-spacing: 0.3px;
+}
+
+footer {
+    background-color: #ffffff;
+}
+
+.hero-section {
+    background-image: url("/static/images/care_image.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 18px;
+    overflow: hidden;
+    min-height: 520px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.hero-overlay {
+    min-height: 520px;
+    background: linear-gradient(
+        90deg,
+        rgba(13, 110, 253, 0.90) 0%,
+        rgba(13, 110, 253, 0.72) 38%,
+        rgba(13, 110, 253, 0.25) 68%,
+        rgba(13, 110, 253, 0.05) 100%
+    );
+    padding: 4rem;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    color: #ffffff;
+    max-width: 680px;
+}
+
+.hero-content p {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.min-vh-75 {
+    min-height: 420px;
+}
+
+.feature-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12) !important;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: auto;
+        border-radius: 12px;
+    }
+
+    .hero-overlay {
+        min-height: auto;
+        padding: 2rem;
+        background: rgba(13, 110, 253, 0.86);
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-content .btn {
+        margin-bottom: 0.5rem;
+    }
+}

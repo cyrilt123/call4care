@@ -1,0 +1,237 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Request Details | Call4Care
+{% endblock %}
+
+{% block main %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2>Care Request Details</h2>
+        <p class="text-muted mb-0">Track the full progress of your home-care request.</p>
+    </div>
+
+    <a href="/patient/requests" class="btn btn-outline-secondary">Back to My Requests</a>
+</div>
+
+<div class="row">
+    <div class="col-lg-7 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <strong>Request Information</strong>
+            </div>
+
+            <div class="card-body">
+                <p class="mb-1">
+                    <strong>Service:</strong> {{ care_request.service_type }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Urgency:</strong> {{ care_request.urgency.replace("_", " ").title() }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Status:</strong>
+
+                    {% if care_request.status == "pending" %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% elif care_request.status == "accepted" %}
+                        <span class="badge bg-primary">Accepted</span>
+                    {% elif care_request.status == "on_the_way" %}
+                        <span class="badge bg-info text-dark">On The Way</span>
+                    {% elif care_request.status == "arrived" %}
+                        <span class="badge bg-dark">Arrived</span>
+                    {% elif care_request.status == "completed" %}
+                        <span class="badge bg-success">Completed</span>
+                    {% elif care_request.status == "cancelled" %}
+                        <span class="badge bg-danger">Cancelled</span>
+                    {% else %}
+                        <span class="badge bg-secondary">
+                            {{ care_request.status.replace("_", " ").title() }}
+                        </span>
+                    {% endif %}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Address:</strong> {{ care_request.address }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Description:</strong> {{ care_request.description or "No description provided" }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Created:</strong> {{ care_request.created_at }}
+                </p>
+
+                {% if care_request.completed_at %}
+                    <p class="mb-1">
+                        <strong>Completed:</strong> {{ care_request.completed_at }}
+                    </p>
+                {% endif %}
+
+                <hr>
+
+                <h5>Assigned Nurse</h5>
+
+                {% if care_request.nurse_name %}
+                    <p class="mb-1">
+                        <strong>Name:</strong> {{ care_request.nurse_name }}
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Phone:</strong> {{ care_request.nurse_phone or "Not provided" }}
+                    </p>
+                {% else %}
+                    <p class="text-muted mb-0">
+                        No nurse has accepted this request yet.
+                    </p>
+                {% endif %}
+
+                {% if care_request.status == "pending" %}
+                    <hr>
+
+                    <form action="/patient/cancel-request/{{ care_request.id }}" method="post">
+                        <button class="btn btn-outline-danger" type="submit">
+                            Cancel Request
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm mt-3">
+            <div class="card-header bg-white">
+                <strong>Visit Notes</strong>
+            </div>
+
+            <div class="card-body">
+                {% if visit_notes %}
+                    {% for note in visit_notes %}
+                        <div class="border-bottom py-2">
+                            <p class="mb-1">{{ note.notes }}</p>
+                            <small class="text-muted">
+                                {{ note.nurse_name }} | {{ note.created_at }}
+                            </small>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted mb-0">
+                        No visit notes have been added yet.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <strong>Doctor Reviews</strong>
+            </div>
+
+            <div class="card-body">
+                {% if doctor_reviews %}
+                    {% for review in doctor_reviews %}
+                        <div class="border-bottom py-2">
+                            <p class="mb-1">
+                                <strong>Status:</strong>
+
+                                {% if review.status == "pending" %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% elif review.status == "completed" %}
+                                    <span class="badge bg-success">Completed</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        {{ review.status.title() }}
+                                    </span>
+                                {% endif %}
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Reason:</strong> {{ review.reason }}
+                            </p>
+
+                            {% if review.recommendation %}
+                                <p class="mb-1">
+                                    <strong>Recommendation:</strong> {{ review.recommendation }}
+                                </p>
+
+                                <small class="text-muted">
+                                    Reviewed by {{ review.doctor_name }} on {{ review.reviewed_at }}
+                                </small>
+                            {% else %}
+                                <small class="text-muted">
+                                    Requested by {{ review.requested_by_name }} on {{ review.created_at }}
+                                </small>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted mb-0">
+                        No doctor review has been requested for this case.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm mt-3">
+            <div class="card-header bg-white">
+                <strong>Medication Requests</strong>
+            </div>
+
+            <div class="card-body">
+                {% if medication_requests %}
+                    {% for med in medication_requests %}
+                        <div class="border-bottom py-2">
+                            <p class="mb-1">
+                                <strong>Medication/support:</strong> {{ med.medication_name }}
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Status:</strong>
+
+                                {% if med.status == "pending" %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% elif med.status == "processing" %}
+                                    <span class="badge bg-primary">Processing</span>
+                                {% elif med.status == "ready" %}
+                                    <span class="badge bg-info text-dark">Ready</span>
+                                {% elif med.status == "completed" %}
+                                    <span class="badge bg-success">Completed</span>
+                                {% elif med.status == "cancelled" %}
+                                    <span class="badge bg-danger">Cancelled</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        {{ med.status.title() }}
+                                    </span>
+                                {% endif %}
+                            </p>
+
+                            {% if med.notes %}
+                                <p class="mb-1">
+                                    <strong>Notes:</strong> {{ med.notes }}
+                                </p>
+                            {% endif %}
+
+                            {% if med.pharmacist_name %}
+                                <small class="text-muted">
+                                    Managed by {{ med.pharmacist_name }} | {{ med.created_at }}
+                                </small>
+                            {% else %}
+                                <small class="text-muted">
+                                    Awaiting pharmacist | {{ med.created_at }}
+                                </small>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted mb-0">
+                        No medication request has been submitted for this case.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

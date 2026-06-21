@@ -1,0 +1,77 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Doctor Dashboard | Call4Care
+{% endblock %}
+
+{% block main %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Doctor Dashboard</h2>
+        <p class="text-muted mb-0">Review cases referred by nurses.</p>
+    </div>
+
+    <a href="/doctor/reviews" class="btn btn-primary">Pending Reviews</a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100 border-warning">
+            <div class="card-body">
+                <h6 class="text-muted">Pending Reviews</h6>
+                <h2>{{ pending_reviews }}</h2>
+                <a href="/doctor/reviews" class="btn btn-sm btn-outline-primary">View pending cases</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100 border-success">
+            <div class="card-body">
+                <h6 class="text-muted">My Completed Reviews</h6>
+                <h2>{{ completed_reviews }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white">
+        <strong>My Recent Completed Reviews</strong>
+    </div>
+
+    <div class="card-body">
+        {% if recent_reviews %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                            <th>Reviewed</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for review in recent_reviews %}
+                            <tr>
+                                <td>{{ review.patient_name }}</td>
+                                <td>{{ review.service_type }}</td>
+                                <td>
+                                    <span class="badge bg-success">
+                                        {{ review.status.title() }}
+                                    </span>
+                                </td>
+                                <td>{{ review.reviewed_at }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted mb-0">You have not completed any reviews yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

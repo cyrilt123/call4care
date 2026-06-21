@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Nurse Dashboard | Call4Care
+{% endblock %}
+
+{% block main %}
+<h2>Nurse Dashboard</h2>
+<p class="text-muted">View and manage home-care requests.</p>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>Open Requests</h5>
+                <p>View pending care requests submitted by patients and caregivers.</p>
+                <a href="/nurse/open-requests" class="btn btn-primary">View Open Requests</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>My Accepted Requests</h5>
+                <p>Manage requests you have accepted and update their progress.</p>
+                <a href="/nurse/my-requests" class="btn btn-outline-primary">My Requests</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

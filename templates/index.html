@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Home | Call4Care
+{% endblock %}
+
+{% block main %}
+<section class="hero-section">
+    <div class="hero-overlay">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-7">
+                <div class="hero-content">
+                    <span class="badge bg-light text-primary mb-3">
+                        Non-emergency home-based care
+                    </span>
+
+                    <h1 class="display-5 fw-bold">
+                        Compassionate healthcare support, brought closer to home
+                    </h1>
+
+                    <p class="lead mt-3">
+                        Call4Care connects patients and caregivers with approved nurses,
+                        doctors, and pharmacists for safe, non-emergency home-based care.
+                    </p>
+
+                    <div class="mt-4">
+                        {% if session.get("user_id") %}
+                            <a href="/dashboard" class="btn btn-light btn-lg">
+                                Go to Dashboard
+                            </a>
+                        {% else %}
+                            <a href="/register" class="btn btn-light btn-lg">
+                                Get Started
+                            </a>
+                            <a href="/login" class="btn btn-outline-light btn-lg ms-2">
+                                Login
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="row mt-5">
+    <div class="col-md-3 mb-3">
+        <div class="card h-100 shadow-sm feature-card">
+            <div class="card-body">
+                <h5>Patients</h5>
+                <p>Request non-emergency home-based care from trusted providers.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card h-100 shadow-sm feature-card">
+            <div class="card-body">
+                <h5>Nurses</h5>
+                <p>Accept requests, update visits, and support patients at home.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card h-100 shadow-sm feature-card">
+            <div class="card-body">
+                <h5>Doctors</h5>
+                <p>Review cases when additional clinical advice is requested.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card h-100 shadow-sm feature-card">
+            <div class="card-body">
+                <h5>Pharmacists</h5>
+                <p>Assist with medication-related support and request updates.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mt-4">
+    <div class="alert alert-info">
+        <strong>Important:</strong> Call4Care is designed for non-emergency home-based care support.
+        For medical emergencies, patients should contact emergency medical services immediately.
+    </div>
+</section>
+{% endblock %}

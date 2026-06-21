@@ -1,0 +1,99 @@
+{% extends "layout.html" %}
+
+{% block title %}
+All Users | Call4Care
+{% endblock %}
+
+{% block main %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2>All Users</h2>
+        <p class="text-muted mb-0">View and manage all Call4Care users.</p>
+    </div>
+
+    <a href="/admin/dashboard" class="btn btn-outline-secondary">Back to Dashboard</a>
+</div>
+
+{% if users %}
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Role</th>
+                        <th>Contact</th>
+                        <th>Status</th>
+                        <th>Registered</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <td>
+                                <strong>{{ user.full_name }}</strong>
+                                <br>
+                                <small class="text-muted">{{ user.email }}</small>
+                            </td>
+
+                            <td>
+                                {% if user.role == "admin" %}
+                                    <span class="badge bg-dark">Admin</span>
+                                {% elif user.role == "patient" %}
+                                    <span class="badge bg-primary">Patient</span>
+                                {% elif user.role == "nurse" %}
+                                    <span class="badge bg-info text-dark">Nurse</span>
+                                {% elif user.role == "doctor" %}
+                                    <span class="badge bg-success">Doctor</span>
+                                {% elif user.role == "pharmacist" %}
+                                    <span class="badge bg-warning text-dark">Pharmacist</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ user.role }}</span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ user.phone or "Not provided" }}</td>
+
+                            <td>
+                                {% if user.approved == 1 %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">Inactive / Pending</span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ user.created_at }}</td>
+
+                            <td class="text-end">
+                                {% if user.role != "admin" %}
+                                    {% if user.approved == 1 %}
+                                        <form action="/admin/deactivate-user/{{ user.id }}" method="post" class="d-inline">
+                                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                                Deactivate
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        <form action="/admin/activate-user/{{ user.id }}" method="post" class="d-inline">
+                                            <button class="btn btn-sm btn-outline-success" type="submit">
+                                                Activate
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="text-muted small">Protected</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        No users found.
+    </div>
+{% endif %}
+{% endblock %}
